@@ -15,10 +15,23 @@ Exact same across versions
 
 ### Decontamination and Cleaning (v2.13.0 vs v2.16.5)
 * Preliminary Q30 and QC_min_q30 are ints instead of floats
-* Docker image is ashedpotaotes/clockwork-plus:0.11.3.12-CRYPTIC instead of ashedpotaotes/clockwork-plus:0.11.3.9-full
 * Can no longer fastp after decontamination (intentional simplification)
 * More fallback files for error handling
 * Supports more than just .fq and .fastq file extensions
 * Does not apt-get install pigz at runtime
 * More precise and informative exits
 * More precise decontam counts parser
+Additionally, the Docker image is ashedpotaotes/clockwork-plus:0.11.3.12-CRYPTIC instead of ashedpotaotes/clockwork-plus:0.11.3.9-full. Differences:
+
+ashedpotatoes/clockwork-plus:0.11.3.9-full
+* cb15ed82a682c36175ae4c604a727d08  Ref.remove_contam/ref.fa
+* b834ab51337890ba71149a82ded87857  Ref.remove_contam/ref.fa.fai
+* fed44036a9c44347779fc44038b7a65e  Ref.remove_contam/ref.fa.minimap2_idx
+* 4b44b3ee898de36e5998b98741d30817  Ref.remove_contam/remove_contam_metadata.tsv
+
+ashedpotatoes/clockwork-plus:0.11.3.12-CRYPTIC
+* cb15ed82a682c36175ae4c604a727d08  Ref.remove_contam/ref.fa
+* b834ab51337890ba71149a82ded87857  Ref.remove_contam/ref.fa.fai
+* d37cfa30728984338fffdea4cca695af  Ref.remove_contam/ref.fa.minimap2_idx
+* 4b44b3ee898de36e5998b98741d30817  Ref.remove_contam/remove_contam_meta
+
