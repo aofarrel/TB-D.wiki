@@ -28,7 +28,8 @@ If you do NOT intend on using H37Rv as your reference genome, you will need to f
 ### Clustering-related inputs
 `Boolean identify_clusters` controls if the clustering logic will run at all, while `Boolean upload_clusters_to_microreact` controls whether clusters are uploaded to [Microreact](https://microreact.org/). If you are debugging the clustering logic, it is highly recommended to set `Boolean upload_clusters_to_microreact` to false to prevent any potential mismatch between your local cluster information versus what's available on Microreact.
 
-Uploading to Microreact requires a Microreact API key. **Never put this key inside a Docker image.**
+> [!CAUTION]
+> Uploading to Microreact requires a Microreact API key. **Never put this key inside a Docker image.** It's also not a good idea to pass it in directly as a raw string, as this will cause it to be visible on Terra's logs.
 
 `Boolean cluster_entire_tree` is a **highly experimental** option to attempt to cluster ALL samples on the resulting .pb file from UShER, including samples that were on the base tree (`File? input_tree`) as opposed to being added via `Array[File] diffs` or `File? existing_diffs`. This feature is known to work in earlier versions of the pipeline, but due to the sheer time and cost requirements of this, it has not been invoked in quite some time and should not be enabled without careful consideration.
 
