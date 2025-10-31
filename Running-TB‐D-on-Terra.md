@@ -13,11 +13,11 @@ Workflows from Dockstore are kept in sync with GitHub, even after you have impor
 
 ![terra dropdown menu version select](https://raw.githubusercontent.com/aofarrel/TB-D/refs/heads/main/find_terra_version.png)
 
-It's recommended to use whatever the latest GitHub release is for your workflows:
+It's recommended to select whatever the latest GitHub release is for your workflows:
 * myco: https://github.com/aofarrel/myco/releases
 * Tree Nine:  https://github.com/aofarrel/tree_nine/releases
 
 > [!NOTE]  
-> Thanks to Dockstore's integration with Terra and GitHub, whenever I release a new version or create a new branch, that will also appear in Terra with about 5 minutes walltime, even if you imported the workflow *before* I made the new version/branch.
+> Thanks to Dockstore's integration with Terra and GitHub, whenever I release a new version or create a new branch, that will also appear in Terra with about 5 minutes walltime, even if you imported the workflow *before* I made the new version/branch. However, this does also mean that if you're running on `main`, the contents of `main` could change at any time -- which is why I recommend you use the latest GitHub release instead of `main`.
 
 
