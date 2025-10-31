@@ -4,7 +4,9 @@
 ## Setting up your workspace
 * Import [myco_raw from Dockstore](https://dockstore.org/workflows/github.com/aofarrel/myco/myco_raw)
 * Import [Tree Nine from Dockstore](https://dockstore.org/workflows/github.com/aofarrel/tree_nine/tree_nine)
-* Ensure your data is located either in your workspace's Google bucket (recommended), or different Google bucket that you have sufficient permissions to access (acceptable, but if that other bucket is also a Terra workspace, be aware of how [Authorization Domains](https://support.terra.bio/hc/en-us/articles/360026775691-Overview-Managing-access-to-controlled-data-with-Authorization-Domains) may affect permissions) 
+* Ensure your data is located in either:
+  * Your workspace's Google bucket (recommended)
+  * A different Google bucket that you have sufficient permissions to access (acceptable, but if that other bucket is also a Terra workspace, be aware of how [Authorization Domains](https://support.terra.bio/hc/en-us/articles/360026775691-Overview-Managing-access-to-controlled-data-with-Authorization-Domains) may affect permissions) 
 * [optional] Create a Terra data table for your samples, where each row represents one sample. There will need to at least one column containing URIs of the sample's FASTQ files.
   * It's okay if you have separate columns for read 1 and read 2, just as long as **all** samples on the data table use the **same** columns
 
