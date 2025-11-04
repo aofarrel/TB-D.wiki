@@ -16,10 +16,14 @@ If your workflow is imported from Dockstore, launching a workflow additionally q
 
 In my experience, the most common failure is with GCP "fumbling" the VM, followed by Docker Hub rejecting Cromwell's attempts to pull the VM required for the workflow's task section.
 
-### Generic failures (regardless of backend)
+### Generic transient failures (regardless of backend)
 The clustering script has an option to call the Microreact API to generate Microreact projects, one per cluster. If Microreact is down, then clusters will of course fail to upload.
 
-myco_sra is somewhat of a unique case due to calling NCBI SRA in order to download FQs, but having built in error handling that *might* allow it to continue even if NCBI SRA is temporarily down (please note this is theoretical as an NCBI outage has never happened while running myco_sra, at least not to my knowledge). This is because there are *dozens* of reasons why fastqs may not download from NCBI SRA, almost all of which are problems with the data itself, so myco_sra's download task treats essentially any failure as "we'll just skip that one." So, if you have a temporary outage in NCBI SRA that causes some but not all accessions to fail to download, myco_sra will blithely continue with what it has.
+myco_sra is somewhat of a unique case due to calling NCBI SRA in order to download FQs, but having built in error handling that *might* allow it to continue even if NCBI SRA is temporarily down (please note this is theoretical as an NCBI outage has never happened while running myco_sra, at least not to my knowledge). This is because there are *dozens* of reasons why fastqs may not download from NCBI SRA, almost all of which are problems with the data itself, so myco_sra's download task treats essentially any failure as "we'll just skip that one," and blithely continue with any accessions that *did* successfully download.
 
-### Transient but not an error
-Transient errors shouldn't be confused with preempted VMs, which are clearly advertised as "this can be taken away from you at any time" by Google. When running on Terra, Cromwell attempts to detect preemption and retry automatically.
+> [!TIP]
+> For this reason, you shouldn't assume everything that failed to download from NCBI SRA is necessarily a bad/incompatible/corrupt sample. myco_sra concatenates information about every queried sample, pass or fail, in a "download report" file. Consider checking it for samples that are reporting an "unknown error," as this may indicate an NCBI SRA outage (but most often, it's actually an issue with the data itself).
+
+
+### Preempted VMs
+Transient errors shouldn't be confused with preempted VMs, which are clearly advertised as "this can be taken away from you at any time" by Google, in exchange for being much cheaper. By default, myco and Tree Nine use preemptible instances for some of their quicker tasks to help keep cloud costs down. When running on GCP including Terra, Cromwell attempts to detect preemption and retry automatically [as described in its spec](https://cromwell.readthedocs.io/en/stable/RuntimeAttributes/#preemptible). However, if this retry fails to "fire" properly, this could turn into an actual transient error.
