@@ -7,7 +7,7 @@ In my experience, Terra in particular is relatively prone to transient errors. T
 * Google Cloud storage (gs://)
 * GCP (the VMs your workflow runs on)
 * Docker Hub, or whatever other container registry you rely upon for hosting your WDL's Docker images
-  * Keep in mind that on Terra, every VM pulls the same Docker image every time. **It is not cached!**
+  * Keep in mind that on Terra, Docker images are not cached. If you are running 10,000 samples through myco, you will be pulling 10,000 Docker images for the decontamination task, then another 10,000 for the variant caller (assuming everything passed decontamination), etc...
 * Cromwell
 
 If your workflow is imported from Dockstore, launching a workflow additionally queries:
