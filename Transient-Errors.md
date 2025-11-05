@@ -7,7 +7,7 @@ In my experience, Terra in particular is relatively prone to transient errors. T
 * Google Cloud storage (gs://)
 * GCP (the VMs your workflow runs on)
 * Docker Hub, or whatever other container registry you rely upon for hosting your WDL's Docker images
-  * Keep in mind that on Terra, every VM pulls the same Docker image every time. **It is not cached!** You can see solid proof of this in how SRANWRP, a Docker image that to my knowledge only I use in my pipelines, [has over 500K pulls](https://hub.docker.com/r/ashedpotatoes/sranwrp).
+  * Keep in mind that on Terra, every VM pulls the same Docker image every time. **It is not cached!**
 * Cromwell
 
 If your workflow is imported from Dockstore, launching a workflow additionally queries:
