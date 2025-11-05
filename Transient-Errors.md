@@ -7,14 +7,16 @@ In my experience, Terra in particular is relatively prone to transient errors. T
 * Google Cloud storage (gs://)
 * GCP (the VMs your workflow runs on)
 * Docker Hub, or whatever other container registry you rely upon for hosting your WDL's Docker images
-  * Keep in mind that on Terra, Docker images are not cached. If you are running 10,000 samples through myco, you will be pulling 10,000 Docker images for the decontamination task, then another 10,000 for the variant caller (assuming everything passed decontamination), etc...
 * Cromwell
 
 If your workflow is imported from Dockstore, launching a workflow additionally queries:
 * GitHub
 * Dockstore
 
-In my experience, the most common failure is with GCP "fumbling" the VM, followed by Docker Hub rejecting Cromwell's attempts to pull the VM required for the workflow's task section.
+In my experience, the most common transient failures on Terra are, in order: 
+1. GCP fumbling the VM causing it to exit early (this is not the same as preemption)
+2. Issues with Terra's workflow scheduler, resulting in some instances of a task "getting stuck"
+3. Docker Hub rejecting Cromwell's attempts to pull the Docker image specified in the workflow task's `runtime` section (I think this has something to do with the sheer number of Docker images Terra has to pull from Docker Hub at any given time, since they don't appear to be cached, but I can only speculate)
 
 ### Generic transient failures (regardless of backend)
 The clustering script has an option to call the Microreact API to generate Microreact projects, one per cluster. If Microreact is down, then clusters will of course fail to upload.
