@@ -25,5 +25,5 @@ myco_sra is somewhat of a unique case due to calling NCBI SRA in order to downlo
 > For this reason, you shouldn't assume everything that failed to download from NCBI SRA is necessarily a bad/incompatible/corrupt sample. myco_sra concatenates information about every queried sample, pass or fail, in a "download report" file. Consider checking it for samples that are reporting an "unknown error," as this may indicate an NCBI SRA outage (but most often, it's actually an issue with the data itself).
 
 
-### Preempted VMs
+### Preempted VMs (Terra/GCP only)
 Transient errors shouldn't be confused with preempted VMs, which are clearly advertised as "this can be taken away from you at any time" by Google, in exchange for being much cheaper. By default, myco and Tree Nine use preemptible instances for some of their quicker tasks to help keep cloud costs down. When running on GCP including Terra, Cromwell attempts to detect preemption and retry automatically [as described in its spec](https://cromwell.readthedocs.io/en/stable/RuntimeAttributes/#preemptible). However, if this retry fails to "fire" properly, this could turn into an actual transient error.
