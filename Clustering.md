@@ -40,7 +40,7 @@ This part is similar in concept to how it works for covid, although the wrapper 
   * The perl script also attempts to handle cases where clusters merge, split, or split-and-merge (the split case is rare in tuberculosis)
   * Brand new clusters are given brand new UUIDs by the python wrapper
   * A cluster can lose all of its samples in some circumstances, which may have implications for tracking clusters over time
-4. [`process_clusters.py`]  We now know which samples are part of which clusters, which clusters have been updated, and what those updates are (gaining new samples, losing old samples, etc). [See more on Microreact here.](DOCS-COMING-SOON) This step is unique to tuberculosis, but covid has a rough equivalent where trees are uploaded to taxonium. 
+4. [`process_clusters.py`]  We now know which samples are part of which clusters, which clusters have been updated, and what those updates are (gaining new samples, losing old samples, etc). [See more on Microreact here.](https://github.com/aofarrel/TB-D/wiki/Microreact) This step is unique to tuberculosis, but covid has a rough equivalent where trees are uploaded to taxonium. 
 5. [`summarize_changes.py`] A human-readable summary is generated
 
 > [!IMPORTANT]  
