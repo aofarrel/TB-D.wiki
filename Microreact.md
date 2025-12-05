@@ -17,4 +17,3 @@ At CDPH's request, all 10 and 5 SNP clusters are considered relevant clusters, b
 * nwks where all samples are within 0 SNPs of each other do not render, resulting in "error loading component" where the tree should be
 * Switching between panels or changing view options of a panel occasionally results in components not rendering correctly, requiring a refresh
 * [likely an issue on my end, not MR's] On rare occasions, a new cluster made up entirely of old samples (remember, UShER is non-deterministic!) may fail to generate a new MR project
-* [likely an issue on my end, not MR's] Parent-child cluster links are sometimes incorrect
