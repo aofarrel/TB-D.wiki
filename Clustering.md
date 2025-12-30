@@ -16,10 +16,10 @@ Nevertheless, sometimes we causally refer to clusters as "20 SNP clusters" etc w
 ## What is NOT considered in the definition of a cluster?
 Geographic location, date of sample isolation, or shared household status are epidemiologically important details, but we currently do not have those details. As such, they have no influence on our definition of a cluster. However, if that metadata is added in the future, it could be displayed in Microreact.
 
-### Chaining
+## Chaining
 Consider samples A, B, and C. A:B = 9 SNPs apart, B:C = 4 SNPs apart, A:C = 12 SNPs apart. If we were only considering A and C, they would not be within a 10 SNP cluster. However, since we're considering B, all three of them are considered part of a 10 SNP cluster. B is "chaining" A and C together.
 
-### Applying this definition to CalTBNet
+## Applying this definition to CalTBNet
 For CalTBNet, we have decided to use X=20 as our nominal maximum genetic distance. Within these 20-dis clusters, we additionally search for 10-dis subclusters, and within those, 5-dis subsubclusters. Currently, CDPH is mostly interested in 10-dis clusters, as the current science indicates that samples that do not cluster within 10 SNPs are less likely to be indicative of direct transmission.
 
 Every cluster (be they 20, 10, or 5) is given a unique persistent ID. To properly keep track of clusters across runs, we maintain a list of persistent IDs for each cluster and the sample IDs of samples known to be in that cluster. In this sense, our persistent clusters are defined by the sample IDs of samples within them. For this reason, we must assume the genetic information of what a sample ID meaningfully represents is immutable (in other words: we should never overwrite nor reuse a sample ID).
