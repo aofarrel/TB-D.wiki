@@ -99,23 +99,28 @@ If you're pretty sure your hardware should be able to handle this, these documen
 * [Resource constraints on Docker Engine](https://docs.docker.com/engine/containers/resource_constraints/)
 * [Resource constraints on Docker Desktop](https://docs.docker.com/desktop/settings-and-maintenance/settings/#advanced)
 
+## Implementation/Design decisions
 
+### Why are myco and Tree Nine separate workflows?
+* Many users only want to call variants. Having myco be its own thing allows them to skip UShER.
+* When we can launch workflows on either a sample-index data table, or a set data table which selects rows of the sample-indexed data table. We want myco to write QC outputs to the sample-indexed data table, so it must run in that mode. However, we cannot run Tree Nine in that mode, or else every sample will get its own tiny tree, which isn't very helpful!
+
+### Why does myco use `select_first()` so much?
+It is a workaround for several WDL limitations involving optional files. Essentially, it allows QC-failing samples drop out without throwing errors.
 
 
 ## Other
 
-### What license is TB-D using?
+### How is TB-D licensed?
 **Nothing in here should be construed as legal advice.**  
-TB-D relies upon TBProfiler, which is GPL 3.0 licensed. To the best of my knowledge, all other components are MIT licensed. My understanding is that components of TB-D that directly rely upon TBProfiler therefore must be GPL 3.0 licensed, including:
+To the best of my knowledge, all components of myco MIT licensed except TBProfiler (GPL 3.0) and coreutils (LGPL). My understanding is that components of TB-D that directly rely upon TBProfiler therefore must be GPL 3.0 licensed, including:
 * myco_raw
 * myco_sra
 * TBD_raw
 * TBD_sra
 * TBProfiler-specific tasks and workflows
 
-However, other components such as the entire Tree Nine subworkflow are MIT licensed.
-
-Ranchero, which is not included in TB-D but linked in this repo, is GPL 3.0 licensed.
+The entire Tree Nine subworkflow does not contain TBProfiler and is MIT licensed. Ranchero, which is not included in TB-D but linked in this repo, is GPL 3.0 licensed.
 
 ### I want to replicate your published results as closely as possible. Which version of TB-D should I use?
 Several new features, user-friendly options, and critical bugfixes have been added to the pipeline since it was used to generate data, so older versions of the pipeline aren't supported. However, you the overall logic of the pipeline has remained almost identical. You can set `just_like_2024` to True to change the few "important" differences back to how they were before:
